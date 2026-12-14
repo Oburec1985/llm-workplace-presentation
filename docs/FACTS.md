@@ -61,3 +61,13 @@
 `verify.ps1 -FullLaunch` работает с отдельной временной базой и временным vault. Его `check.md` удаляется после теста. Проверка агента после подключения MCP должна искать существующую проиндексированную заметку **рабочего** vault и открывать её файл. Обновление презентации 14.12.2026 не означает пересборку или новую проверку установочного ZIP.
 
 Подробнее: [справка о развёртывании](WORKPLACE_SETUP.md).
+
+<a id="graphify"></a>
+## Архитектура до реализации: SignalStudio и Graphify
+
+По сообщению автора 14.12.2026, работу над SignalStudio начали с архитектуры и навыка Graphify. Точные версии навыка и хронология первых коммитов здесь не проверялись. Подтверждённое состояние репозитория: [ARCHITECTURE.md](https://github.com/Oburec1985/SignalStudio/blob/main/docs/ARCHITECTURE.md), [AGENTS.md](https://github.com/Oburec1985/SignalStudio/blob/main/AGENTS.md), [граф знаний](https://github.com/Oburec1985/SignalStudio/blob/main/docs/arch/SignalStudio_KnowledgeGraph.html), [граф классов](https://github.com/Oburec1985/SignalStudio/blob/main/docs/arch/SignalStudio_Classes.html), [модули и процессы](https://github.com/Oburec1985/SignalStudio/blob/main/docs/arch/SignalStudio_Relationships.html). TProject владеет сигналами и операторами, TOperator хранит невладеющие ссылки на входы и выходы. Граф служит навигацией, правила и код — подтверждением контракта. Рекомендация: обновлять карту после изменений, не выдавать её за тест.
+
+<a id="projects"></a>
+## Реализованные проекты
+
+Примеры названы автором. [SignalStudio](https://github.com/Oburec1985/SignalStudio) — обработка сигналов; для итоговой сборки использован реальный скриншот из документации проекта: 3D-спектр, цветовая карта и графики. [Происхождение изображения](../src/assets/README.md). [Тетрис-стройка V6.6](https://github.com/Oburec1985/html-games/blob/main/tetris_stroyka_V6.6.html) — HTML-игра с блоками, боссами и событиями; [Barin](https://github.com/Oburec1985/html-games/blob/main/games/barin/README.md) — комедийные сцены, наблюдатели и поэзия; [Фехтовальная дуэль](https://github.com/Oburec1985/html-games/blob/main/games/fencing-duel/README.md) — движения, защита, сюжетная кампания. Названия и возможности сверены с доступными README и исходниками. Игры не запускались при подготовке этого дополнения. Это не оценка эффективности LLM, степени автономности разработки, законченности продуктов или успешности всех тестов.

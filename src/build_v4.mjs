@@ -195,18 +195,58 @@ function notes(s,c){s.speakerNotes.text=makeSpeakerNotesParagraphs({cues:c.cues,
  [left,right].forEach((list,k)=>list.forEach(([ic,h,b],i)=>{const x=k?690:64,y=310+i*94;icon(s,ic,x,y,38,k?C.cyan:C.blue,2.4);text(s,h,x+62,y-2,455,36,20,C.ink,true);text(s,b,x+62,y+36,455,49,18,C.muted);}));
  line(s,637,205,637,591,C.line,1.4);
 }
-// 10. Actionable closing with the same example, no generic motivational filler.
+// 10. Architecture before implementation; simplified, editable ownership graph.
 {
  const [s,c]=base(10);
+ const steps=[['01','Спроектировать','Границы модулей, классы,\nвладение и потоки данных.'],['02','Построить граф','Graphify: карта связей,\nклассов и исходников.'],['03','Развивать по карте','Найти владельца функции,\nправить код и обновлять граф.']];
+ steps.forEach(([n,h,b],i)=>{const y=200+i*127;text(s,n,64,y,66,41,23,C.blue,true);text(s,h,132,y,470,40,23,C.ink,true);text(s,b,132,y+43,470,72,18,C.muted);});
+ line(s,625,195,625,574,C.line,1);
+ text(s,'Фрагмент архитектуры SignalStudio',660,193,556,45,20,C.ink,true);
+ function node(h,b,x,y,w,fill){const n=box(s,x,y,w,82,fill,C.line,5);text(s,h,x+10,y+9,w-20,32,19,C.ink,true,'Class name',{alignment:'center'});text(s,b,x+8,y+42,w-16,32,13,C.muted,false,'Contract',{alignment:'center'});return n;}
+ const project=node('TProject','владелец данных',819,260,240,C.paleBlue);
+ const signal=node('TSignal','отсчёты и метаданные',663,410,238,C.white);
+ const operator=node('TOperator','параметры и расчёт',978,410,238,C.white);
+ line(s,939,342,939,366,C.blue,2);line(s,782,366,1097,366,C.blue,2);
+ arrow(s,782,366,782,410,C.blue);arrow(s,1097,366,1097,410,C.blue);
+ text(s,'владеет',952,340,125,24,13,C.blue);
+ arrow(s,978,456,901,456,C.cyan);
+ text(s,'ссылки, не владение',744,507,392,29,14,C.cyan,false,'Reference label',{alignment:'center'});
+ const link=text(s,'Открыть архитектуру и графы',660,545,555,32,16,C.blue,true,'Link');link.hyperlink={uri:'https://github.com/Oburec1985/SignalStudio/blob/main/docs/ARCHITECTURE.md',isExternal:true};
+ box(s,64,598,1152,62,C.paleBlue,'none',6);
+ text(s,'Граф — навигация. Контракты сверяем по коду и AGENTS.md.',84,613,1110,39,19,C.ink,true);
+}
+// 11. Actual projects; use a documented screenshot of the real application.
+{
+ const [s,c]=base(11);
+ const signalLink=text(s,'SignalStudio',64,185,700,44,24,C.ink,true,'Link');signalLink.hyperlink={uri:'https://github.com/Oburec1985/SignalStudio',isExternal:true};
+ text(s,'Обработка сигналов, спектры, графики и 3D-геометрия',64,230,700,60,17,C.muted);
+ const screenshotPath=path.join(root,'src/assets/signalstudio.png');
+ const screenshotBytes=await fs.readFile(screenshotPath).catch(e=>{if(e.code==='ENOENT')throw new Error('Missing src/assets/signalstudio.png: restore the tracked screenshot before rebuilding. See src/assets/README.md.');throw e;});
+ s.images.add({blob:new Uint8Array(screenshotBytes),contentType:'image/png',alt:'SignalStudio: 3D-спектр, цветовая карта и графики',fit:'contain',position:{left:64,top:294,width:694,height:368}});
+ line(s,783,184,783,663,C.line,1);
+ const games=[['Тетрис-стройка','Блоки, боссы, игровые события','https://github.com/Oburec1985/html-games/blob/main/tetris_stroyka_V6.6.html',C.blue],['Barin / «Барин»','Комедийные сцены, наблюдатели, поэзия','https://github.com/Oburec1985/html-games/blob/main/games/barin/README.md',C.coral],['Фехтовальная дуэль','Движения, парирования, сюжетная кампания','https://github.com/Oburec1985/html-games/blob/main/games/fencing-duel/README.md',C.cyan]];
+ games.forEach(([h,b,url,col],i)=>{
+  const y=202+i*145;
+  if(i===0){[[0,0],[1,0],[1,1],[2,1]].forEach(([dx,dy])=>box(s,810+dx*15,y+10+dy*15,14,14,col));}
+  else if(i===1){icon(s,'book',810,y+7,42,col,2.4);}
+  else{pathShape(s,[M(3,3),L(21,21),M(3,21),L(21,3),M(1,15),L(9,23),M(15,23),L(23,15)],810,y+3,45,col,2.4);}
+  const link=text(s,h,870,y,346,45,21,C.ink,true,'Link');link.hyperlink={uri:url,isExternal:true};
+  text(s,b,870,y+50,346,76,18,C.muted);
+  if(i<2)line(s,808,y+126,1216,y+126,C.line,0.8);
+ });
+}
+// 12. Actionable closing with the same example, no generic motivational filler.
+{
+ const [s,c]=base(12);
  icon(s,'flag',64,205,74,C.coral,3.8);
  text(s,'Один полный проход',168,217,1012,60,29,C.ink,true,'Panel heading');
  const steps=[['01','Критерии','Опишите ожидаемое\nповедение',64],['02','Проверка','Попросите показать\nрезультаты сценариев',468],['03','Продолжение','В новом чате найдите\nзапись и следующий шаг',872]];
  steps.forEach(([n,h,b,x])=>{text(s,n,x,326,310,68,34,C.blue,true);panelHeading(s,h,x,413,322,22);text(s,b,x,472,322,85,20);});
  punch(s,c.punchline);
 }
-// 11. Reference material explains actual components without overselling them.
+// 13. Reference material explains actual components without overselling them.
 {
- const [s,c]=base(11);
+ const [s,c]=base(13);
  icon(s,'db',65,207,62,C.blue,3);panelHeading(s,'MemoryDB',152,219,420,26);
  text(s,'Факты и решения',64,313,530,43,22,C.ink,true);text(s,'Короткие подтверждённые записи\nс контекстом проекта и источником',64,363,530,87,20);
  text(s,'Заметки и исходники',64,473,530,43,22,C.ink,true);text(s,'Поиск заметок даёт путь и фрагмент.\nПоиск кода может дать диапазон строк.',64,523,530,84,19);
@@ -215,9 +255,9 @@ function notes(s,c){s.speakerNotes.text=makeSpeakerNotesParagraphs({cues:c.cues,
  const names=[['channel-picker-search','Поиск и выбор каналов'],['error-investigation','Гипотезы и доказательства'],['project-iteration-log','Сохранение результата']];
  names.forEach((v,i)=>{let y=315+i*101;text(s,v[0],689,y,522,41,20,C.ink,true);text(s,v[1],689,y+44,522,40,19,C.muted);});
 }
-// 12. Installation reference with honest historical verification scope.
+// 14. Installation reference with honest historical verification scope.
 {
- const [s,c]=base(12);
+ const [s,c]=base(14);
  const steps=[['folder','1. Подготовить','Python и PowerShell\nна Windows\nПриложение-агент',64],['play','2. Установить','Распаковать комплект\ninstall.ps1\nverify.ps1 -FullLaunch',468],['check','3. Проверить','Подключить MCP\nНайти запись в MemoryDB\nОткрыть файл-источник',872]];
  steps.forEach(([ic,h,b,x])=>{icon(s,ic,x,202,58,C.blue,3);panelHeading(s,h,x,286,322,23);text(s,b,x,345,322,103,19);});
  box(s,64,466,1152,84,C.paleBlue,'none',6);
@@ -226,23 +266,23 @@ function notes(s,c){s.speakerNotes.text=makeSpeakerNotesParagraphs({cues:c.cues,
  const link=text(s,'Открыть пошаговую инструкцию',64,642,850,31,16,C.blue,true,'Link');link.hyperlink={uri:'https://github.com/Oburec1985/llm-workplace-presentation/blob/main/docs/WORKPLACE_SETUP.md',isExternal:true};
 }
 
-if(deck.slides.items.length!==12)throw new Error('Expected 12 slides');
+if(deck.slides.items.length!==14)throw new Error('Expected 14 slides');
 const candidate=path.join(build,'candidate.pptx');
 await(await PresentationFile.exportPptx(deck)).save(candidate);
 for(let i=0;i<deck.slides.items.length;i++){
  const png=await deck.export({slide:deck.slides.items[i],format:'png',scale:1});
  await fs.writeFile(path.join(build,`slide-${String(i+1).padStart(2,'0')}.png`),new Uint8Array(await png.arrayBuffer()));
- console.log(`Rendered ${i+1}/12`);
+ console.log(`Rendered ${i+1}/14`);
 }
 await fs.writeFile(path.join(build,'deck.json'),JSON.stringify(deck.toProto()));
-await fs.writeFile(path.join(build,'build-info.json'),JSON.stringify({skill,python,font:FONT,slides:12,version:'v4',date:'2026-12-14'},null,2));
+await fs.writeFile(path.join(build,'build-info.json'),JSON.stringify({skill,python,font:FONT,slides:14,version:'v4',date:'2026-12-14'},null,2));
 if(process.argv.includes('--finalize')){
  const final=path.join(output,'LLM_workplace_Agrav_v4.pptx');
  const revision=String(Date.now());
  const checked=path.join(build,'validated',revision,'LLM_workplace_Agrav_v4.pptx');
  const receipt=path.join(build,`validation-${revision}.json`);
  await fs.mkdir(path.dirname(checked),{recursive:true});
- await finalizePresentation({workspaceDir:root,candidatePath:candidate,finalPath:checked,explicitTotalSlideCount:12,requiredNativeTableOwnerSlides:[6],requiredNativeChartOwnerSlides:[],pythonExecutable:python,integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),layoutValidatorPath:path.join(skill,'container_tools/inspect_presentation_layout_geometry.py'),layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry','--require-native-table-slide','6'],fontPolicy:{basis:'design',families:[FONT]},verifyArtifactToolImport:true,receiptPath:receipt});
+ await finalizePresentation({workspaceDir:root,candidatePath:candidate,finalPath:checked,explicitTotalSlideCount:14,requiredNativeTableOwnerSlides:[6],requiredNativeChartOwnerSlides:[],pythonExecutable:python,integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),layoutValidatorPath:path.join(skill,'container_tools/inspect_presentation_layout_geometry.py'),layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry','--require-native-table-slide','6'],fontPolicy:{basis:'design',families:[FONT]},verifyArtifactToolImport:true,receiptPath:receipt});
  await fs.copyFile(checked,final);
  await fs.copyFile(receipt,path.join(build,'validation.json'));
  console.log(final);
