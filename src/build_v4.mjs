@@ -215,15 +215,14 @@ function notes(s,c){s.speakerNotes.text=makeSpeakerNotesParagraphs({cues:c.cues,
  box(s,64,598,1152,62,C.paleBlue,'none',6);
  text(s,'Граф — навигация. Контракты сверяем по коду и AGENTS.md.',84,613,1110,39,19,C.ink,true);
 }
-// 11. Actual projects; use the author's original screenshot, never a fabricated UI.
+// 11. Actual projects; use a documented screenshot of the real application.
 {
  const [s,c]=base(11);
  const signalLink=text(s,'SignalStudio',64,185,700,44,24,C.ink,true,'Link');signalLink.hyperlink={uri:'https://github.com/Oburec1985/SignalStudio',isExternal:true};
  text(s,'Обработка сигналов, спектры, графики и 3D-геометрия',64,230,700,60,17,C.muted);
  const screenshotPath=path.join(root,'src/assets/signalstudio.png');
- const screenshotBytes=await fs.readFile(screenshotPath).catch(e=>{if(e.code==='ENOENT')throw new Error('Missing src/assets/signalstudio.png: copy the author-provided screenshot before rebuilding. See docs/PROJECT_SLIDES_DRAFT.md.');throw e;});
- const shot=s.images.add({blob:new Uint8Array(screenshotBytes),contentType:'image/png',alt:'Скриншот SignalStudio: графики, спектры и 3D-геометрия'});
- shot.position={left:64,top:294,width:694,height:694*1019/1920};
+ const screenshotBytes=await fs.readFile(screenshotPath).catch(e=>{if(e.code==='ENOENT')throw new Error('Missing src/assets/signalstudio.png: restore the tracked screenshot before rebuilding. See src/assets/README.md.');throw e;});
+ s.images.add({blob:new Uint8Array(screenshotBytes),contentType:'image/png',alt:'SignalStudio: 3D-спектр, цветовая карта и графики',fit:'contain',position:{left:64,top:294,width:694,height:368}});
  line(s,783,184,783,663,C.line,1);
  const games=[['Тетрис-стройка','Блоки, боссы, игровые события','https://github.com/Oburec1985/html-games/blob/main/tetris_stroyka_V6.6.html',C.blue],['Barin / «Барин»','Комедийные сцены, наблюдатели, поэзия','https://github.com/Oburec1985/html-games/blob/main/games/barin/README.md',C.coral],['Фехтовальная дуэль','Движения, парирования, сюжетная кампания','https://github.com/Oburec1985/html-games/blob/main/games/fencing-duel/README.md',C.cyan]];
  games.forEach(([h,b,url,col],i)=>{
